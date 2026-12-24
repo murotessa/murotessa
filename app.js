@@ -3,41 +3,7 @@
   var WA = 'https://wa.me/923001397233';
   var wa = function (t) { return WA + '?text=' + encodeURIComponent(t); };
 
-  // Floating WhatsApp button: elegant "WhatsApp us" label pops up once per
-  // session after a few seconds, then fades away. Dismissible, never blocks.
-  var floatBtn = document.querySelector('.wa');
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tipSeen = false;
-  try { tipSeen = sessionStorage.getItem('muroWaTip') === '1'; } catch (e) {}
-  if (floatBtn && !reduced && !tipSeen) {
-    setTimeout(function () {
-      var tip = document.createElement('div');
-      tip.className = 'wa-tip';
-      tip.setAttribute('role', 'status');
-      var link = document.createElement('a');
-      link.href = WA;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = 'WhatsApp us';
-      var close = document.createElement('button');
-      close.type = 'button';
-      close.setAttribute('aria-label', 'Dismiss');
-      close.textContent = '\u00d7';
-      tip.appendChild(link);
-      tip.appendChild(close);
-      document.body.appendChild(tip);
-      requestAnimationFrame(function () { tip.classList.add('show'); });
-      var hide = function () {
-        tip.classList.remove('show');
-        try { sessionStorage.setItem('muroWaTip', '1'); } catch (e) {}
-        setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 650);
-      };
-      close.addEventListener('click', hide);
-      floatBtn.addEventListener('click', hide);
-      setTimeout(hide, 7000);
-    }, 3500);
-  }
-
+  // Floating WhatsApp button: no hover heading/tooltip/label (Hasi direction).
   // Product pages: tap a shade chip to select it and prefill the WhatsApp enquiry.
   var chart = document.querySelector('.chips[data-product]');
   if (chart) {
