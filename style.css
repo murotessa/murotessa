@@ -171,3 +171,5 @@ input[type=search]{box-shadow:0 14px 36px rgba(33,29,25,.08)}
 .film-toggle{position:absolute;right:16px;bottom:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,242,236,.7);background:rgba(23,19,16,.55);color:#f6f2ec;font-size:15px;cursor:pointer;backdrop-filter:blur(6px)}
 .film-toggle:hover{background:rgba(150,98,47,.75)}
 video::-webkit-media-controls-timeline,video::-webkit-media-controls-current-time-display,video::-webkit-media-controls-time-remaining-display{display:none!important}
+
+.film-progress{display:none!important}
