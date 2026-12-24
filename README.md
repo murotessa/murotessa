@@ -7,10 +7,12 @@ project site under `/murotessa/`. Room images are generated images
 embedded as optimized data URIs (no binary files), so the whole site pushes
 as UTF-8 text.
 
-## Pages (19 HTML files)
+## Pages (20 HTML files)
 
 - `index.html` — homepage: hero, 4 finish families, all 16 finish lines,
-  shade-explorer search, showroom/contact.
+  About section, shade-explorer search, showroom/contact.
+- `about.html` — About MUROTESSA: serving clients for 15 years, main branch
+  in Rome, Italy, showroom in Mehmoodabad, Karachi.
 - `velora.html` — VELORA (Velvet Metallic Wall Finish), 13 shades/designs.
 - `pietra.html` — PIETRA (Smooth Lime Plaster Finish), 68 shades/designs.
 - `hammam.html` — HAMMAM (Polished Lime Plaster Finish), 13 shades/designs.
