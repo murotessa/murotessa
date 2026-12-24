@@ -81,3 +81,58 @@
     apply();
   }
 })();
+
+/* MUROTESSA luxury 3D film hero: reuse finish-card images (no extra payload),
+   crossfade film sequence, mouse parallax tilt, scroll parallax. */
+(function () {
+  var hero = document.getElementById('luxHero');
+  if (!hero) return;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Populate film slides + floating cards from existing card images on this page.
+  hero.querySelectorAll('[data-film]').forEach(function (img) {
+    var card = document.querySelector('.card[href="' + img.getAttribute('data-film') + '"] img');
+    if (card) img.src = card.src;
+  });
+  var slides = Array.prototype.slice.call(hero.querySelectorAll('.film-slide'));
+  var i = 0;
+  if (!reduced && slides.length > 1) {
+    setInterval(function () {
+      slides[i].classList.remove('active');
+      i = (i + 1) % slides.length;
+      var s = slides[i];
+      s.classList.remove('active'); void s.offsetWidth; // restart Ken Burns
+      s.classList.add('active');
+    }, 7000);
+  }
+  if (reduced) return;
+  var layers = hero.querySelectorAll('[data-depth]');
+  var copy = hero.querySelector('.hero-copy');
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (fine) {
+    hero.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      layers.forEach(function (el) {
+        var d = +el.getAttribute('data-depth');
+        el.style.translate = (-x * d) + 'px ' + (-y * d * .7) + 'px';
+      });
+      if (copy) copy.style.transform = 'rotateY(' + (x * 3.2) + 'deg) rotateX(' + (-y * 2.4) + 'deg)';
+    });
+    hero.addEventListener('mouseleave', function () {
+      layers.forEach(function (el) { el.style.translate = ''; });
+      if (copy) copy.style.transform = '';
+    });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      if (y < hero.offsetHeight) {
+        hero.querySelector('.film').style.transform = 'translateY(' + (y * .22) + 'px)';
+        hero.querySelector('.float-stage').style.transform = 'translateY(' + (y * -.08) + 'px)';
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+})();
