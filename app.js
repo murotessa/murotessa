@@ -136,3 +136,34 @@
     });
   }, { passive: true });
 })();
+
+/* Showroom film: reassemble hosted chunks (works on both site addresses) */
+(function () {
+  var v = document.querySelector('video[data-showroom-film]');
+  if (!v || !window.fetch) return;
+  var base = v.getAttribute('data-showroom-film');
+  var n = parseInt(v.getAttribute('data-chunks') || '0', 10);
+  if (!n) return;
+  var parts = new Array(n);
+  var jobs = [];
+  for (var i = 0; i < n; i++) {
+    (function (idx) {
+      var name = 'chunk-' + (idx < 10 ? '0' : '') + idx + '.bin';
+      jobs.push(fetch(base + name).then(function (r) {
+        if (!r.ok) throw new Error(name);
+        return r.arrayBuffer();
+      }).then(function (buf) { parts[idx] = buf; }));
+    })(i);
+  }
+  Promise.all(jobs).then(function () {
+    var blob = new Blob(parts, { type: 'video/mp4' });
+    v.src = URL.createObjectURL(blob);
+    v.style.transition = 'opacity .6s ease';
+    v.addEventListener('timeupdate', function () {
+      if (v.duration && v.duration - v.currentTime < 0.7) v.style.opacity = '0.25';
+      else v.style.opacity = '1';
+    });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }).catch(function () { /* poster remains */ });
+})();
