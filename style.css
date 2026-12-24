@@ -39,5 +39,13 @@ input[type=search]{width:100%;max-width:560px;padding:14px 18px;border:1px solid
 .contactlines{font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:2}.contactlines a{color:var(--bronze);text-decoration:none}.dark .contactlines a{color:var(--gold)}
 footer{background:#171310;color:#cbbfa9;padding:44px 5vw;font-family:Arial,Helvetica,sans-serif;line-height:1.8}
 footer a{color:var(--gold);text-decoration:none}.footbrand{letter-spacing:.25em;color:var(--cream)}
-.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:bold;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 24px rgba(18,140,75,.45),0 3px 8px rgba(0,0,0,.25);animation:wa-in .6s cubic-bezier(.2,.9,.3,1.4) .5s both;transition:transform .25s ease,box-shadow .25s ease}
+.wa svg{display:block;width:32px;height:32px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(37,211,102,.65);animation:wa-pulse 2.2s ease-out infinite;pointer-events:none}
+.wa:hover,.wa:focus-visible{transform:translateY(-3px) scale(1.08);box-shadow:0 14px 32px rgba(18,140,75,.55),0 5px 12px rgba(0,0,0,.28);outline:none}
+.wa:active{transform:scale(.96)}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+@keyframes wa-in{from{transform:translateY(90px) scale(.6);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@media(max-width:640px){.wa{right:16px;bottom:16px;width:56px;height:56px}.wa svg{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.wa,.wa::after{animation:none}.wa{transition:none}}
 @media(max-width:640px){nav a:not(:last-child){display:none}.hero{min-height:64vh}.hero.product{min-height:48vh}}
