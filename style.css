@@ -101,3 +101,11 @@ footer a{color:var(--gold);text-decoration:none}.footbrand{letter-spacing:.25em;
 @media(max-width:900px){.fc4,.orb-bronze{display:none}.fc1{right:4vw;top:8%}.fc2{display:none}.fc3{right:5vw;bottom:7%}.orb-gold{right:38vw;width:58px;height:58px}}
 @media(max-width:640px){.hero.lux3d{min-height:86vh}.float-card{width:132px}.float-card img{height:92px}.fc1{top:6%;right:4vw;opacity:.95}.fc3{display:none}.orb-gold{display:none}.orb-cream{right:8vw;top:44%}.hero.lux3d .hero-copy{padding:26vh 6vw 12vh}.hero.lux3d .hero-sub{font-size:16px}.trustline{font-size:11px!important;line-height:1.9}}
 @media(prefers-reduced-motion:reduce){.film-slide,.film-slide.active,.film-glow,.float-card,.orb,.film-progress span{animation:none!important;transition:none!important}.film-progress{display:none}}
+
+/* ===== Showroom film ===== */
+.showroom-film{max-width:1080px;margin:28px auto 10px;border:1px solid rgba(196,150,96,.55);outline:1px solid rgba(150,98,47,.35);outline-offset:8px;box-shadow:0 30px 70px rgba(0,0,0,.45);background:#14100c}
+.showroom-film video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;background:#14100c}
+.showroom-film-sec{text-align:center}
+.showroom-film-sec .lead{margin-left:auto;margin-right:auto}
+.film-note{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.04em;opacity:.75;margin-top:18px}
+@media(max-width:640px){.showroom-film{outline-offset:4px}}
