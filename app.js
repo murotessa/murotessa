@@ -115,10 +115,16 @@
   for (var i = 0; i < n; i++) {
     (function (idx) {
       var name = 'chunk-' + (idx < 10 ? '0' : '') + idx + '.bin';
-      jobs.push(fetch(base + name).then(function (r) {
-        if (!r.ok) throw new Error(name);
-        return r.arrayBuffer();
-      }).then(function (buf) { parts[idx] = buf; }));
+      var attempt = function (tries) {
+        return fetch(base + name).then(function (r) {
+          if (!r.ok) throw new Error(name);
+          return r.arrayBuffer();
+        }).catch(function (e) {
+          if (tries > 0) return new Promise(function (res) { setTimeout(res, 800); }).then(function () { return attempt(tries - 1); });
+          throw e;
+        });
+      };
+      jobs.push(attempt(3).then(function (buf) { parts[idx] = buf; }));
     })(i);
   }
   Promise.all(jobs).then(function () {
