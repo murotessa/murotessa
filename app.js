@@ -166,3 +166,38 @@
 
 /* Showroom film: play/pause only, no duration line */
 (function(){var v=document.querySelector('video[data-showroom-film]');if(!v)return;v.removeAttribute('controls');var b=document.createElement('button');b.className='film-toggle';b.type='button';b.setAttribute('aria-label','Pause film');b.textContent='❚❚';v.parentNode.appendChild(b);function sync(){b.textContent=v.paused?'▶':'❚❚';b.setAttribute('aria-label',v.paused?'Play film':'Pause film')}b.addEventListener('click',function(){if(v.paused)v.play();else v.pause();sync()});v.addEventListener('play',sync);v.addEventListener('pause',sync);sync()})();
+
+/* Sobha-type theme: arch ribbon, chapter TOC, circular gallery, horizontal panels, zoom-on-scroll */
+(function(){
+ var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var chapters=[['Home','index.html'],['Finishes','index.html#finishes'],['Pietra','pietra.html'],['Hammam','hammam.html'],['Mitti','mitti.html'],['Calce Nuvola','calce-nuvola.html'],['Cemento','cemento.html'],['Roccia','roccia.html'],['Faccia','faccia.html'],['Sasso','sasso.html'],['Velora','velora.html'],['Oro Minerale','oro-minerale.html'],['Sahra','sahra.html'],['Sahra Matt','sahra-matt.html'],['Perla','perla.html'],['Zanzibar','zanzibar.html'],['Velluto','velluto.html'],['Stencilia','stencilia.html'],['Shade Explorer','shades.html'],['About','about.html'],['Showroom','contact.html']];
+ var header=document.querySelector('header');
+ if(header){var b=document.createElement('button');b.className='chapter-btn';b.type='button';b.textContent='CHAPTERS';header.appendChild(b);
+  var toc=document.createElement('div');toc.className='toc';toc.setAttribute('role','dialog');toc.setAttribute('aria-label','Chapters');
+  toc.innerHTML='<button class="toc-close" aria-label="Close chapters">✕</button><p class="kicker light">MUROTESSA · TABLE OF CONTENTS</p><h2>Chapters of texture</h2><div class="toc-grid">'+chapters.map(function(c,i){return '<a href="'+c[1]+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+c[0].toUpperCase()+'</a>'}).join('')+'</div>';
+  document.body.appendChild(toc);
+  b.onclick=function(){toc.classList.add('open')};
+  toc.querySelector('.toc-close').onclick=function(){toc.classList.remove('open')};
+  addEventListener('keydown',function(e){if(e.key==='Escape')toc.classList.remove('open')});
+ }
+ var rail=document.createElement('div');rail.className='chapter-rail';rail.textContent='MUROTESSA — ITALIAN TEXTURE FINISHES';document.body.appendChild(rail);
+ document.querySelectorAll('.hero').forEach(function(hero){
+  var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 600 600');svg.setAttribute('class','arch-ribbon');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path class="rib rib3" d="M300 560 V250 a150 150 0 0 1 300 0 V560"/><path class="rib rib1" d="M300 560 V230 a170 170 0 0 1 340 0 V560" transform="translate(-170,0)"/><path class="rib rib2" d="M300 560 V210 a190 190 0 0 1 380 0 V560" transform="translate(-190,0)"/>';
+  hero.appendChild(svg);
+ });
+ var ring=document.getElementById('sobhaRing');
+ if(ring){var cards=[].slice.call(document.querySelectorAll('.card'));var picks=cards.filter(function(_,i){return i%2===0}).slice(0,8);
+  picks.forEach(function(card,i){var img=card.querySelector('img'),h=card.querySelector('h3');
+   var a=document.createElement('a');a.href=card.getAttribute('href');
+   var ang=i*(360/picks.length);var rad=Math.min(innerWidth*.34,430);
+   a.style.transform='rotateY('+ang+'deg) translateZ('+rad+'px)';
+   a.innerHTML='<img alt=""><span></span>';a.querySelector('img').src=img?img.src:'';a.querySelector('span').textContent=h?h.textContent:'';
+   ring.appendChild(a);});
+ }
+ document.querySelectorAll('.hpanel').forEach(function(p){var c=document.querySelector('.card[href="'+p.getAttribute('data-h')+'"] img');if(c)p.style.backgroundImage='url('+c.src+')'});
+ if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
+   document.querySelectorAll('.hero > img,.slider .slide.on img').forEach(function(img){var r=img.parentElement.getBoundingClientRect();var p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));img.style.transform='scale('+(1.06+p*.12)+') translateY('+(p*26)+'px)'});
+   tick=false})},{passive:true})}
+})();
