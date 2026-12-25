@@ -231,3 +231,8 @@ body.sobha .card,body.sobha .family,body.sobha .fact,body.sobha .relcard{border-
 .chapter-rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.34em;color:#c49660;writing-mode:vertical-rl;opacity:.85;pointer-events:none}
 @media(max-width:820px){.chapter-rail{display:none}.arch-ribbon{width:110vw;right:-45%;opacity:.55}body.sobha .hero{margin:8px;min-height:84vh}body.sobha section{margin:8px}.ring-stage{height:480px}.chapter-btn{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){.ring,.rib1,.rib2,.rib3{animation:none}.toc{transition:none}}
+
+.finish-filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
+.ffilter{background:transparent;border:1px solid rgba(150,98,47,.65);color:#211d19;border-radius:999px;padding:10px 20px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.18em;cursor:pointer;transition:all .35s ease}
+.ffilter:hover{border-color:#96622f;transform:translateY(-2px)}
+.ffilter.on{background:#211d19;color:#f6f2ec;border-color:#211d19}

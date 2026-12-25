@@ -170,7 +170,7 @@
 /* Sobha-type theme: arch ribbon, chapter TOC, circular gallery, horizontal panels, zoom-on-scroll */
 (function(){
  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var chapters=[['Home','index.html'],['Finishes','index.html#finishes'],['Pietra','pietra.html'],['Hammam','hammam.html'],['Mitti','mitti.html'],['Calce Nuvola','calce-nuvola.html'],['Cemento','cemento.html'],['Roccia','roccia.html'],['Faccia','faccia.html'],['Sasso','sasso.html'],['Velora','velora.html'],['Oro Minerale','oro-minerale.html'],['Sahra','sahra.html'],['Sahra Matt','sahra-matt.html'],['Perla','perla.html'],['Zanzibar','zanzibar.html'],['Velluto','velluto.html'],['Stencilia','stencilia.html'],['Shade Explorer','shades.html'],['About','about.html'],['Showroom','contact.html']];
+ var chapters=[['Home','index.html'],['Finishes','finishes.html'],['Pietra','pietra.html'],['Hammam','hammam.html'],['Mitti','mitti.html'],['Calce Nuvola','calce-nuvola.html'],['Cemento','cemento.html'],['Roccia','roccia.html'],['Faccia','faccia.html'],['Sasso','sasso.html'],['Velora','velora.html'],['Oro Minerale','oro-minerale.html'],['Sahra','sahra.html'],['Sahra Matt','sahra-matt.html'],['Perla','perla.html'],['Zanzibar','zanzibar.html'],['Velluto','velluto.html'],['Stencilia','stencilia.html'],['Shade Explorer','shades.html'],['About','about.html'],['Showroom','contact.html']];
  var header=document.querySelector('header');
  if(header){var b=document.createElement('button');b.className='chapter-btn';b.type='button';b.textContent='CHAPTERS';header.appendChild(b);
   var toc=document.createElement('div');toc.className='toc';toc.setAttribute('role','dialog');toc.setAttribute('aria-label','Chapters');
@@ -201,3 +201,11 @@
    document.querySelectorAll('.hero > img,.slider .slide.on img').forEach(function(img){var r=img.parentElement.getBoundingClientRect();var p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));img.style.transform='scale('+(1.06+p*.12)+') translateY('+(p*26)+'px)'});
    tick=false})},{passive:true})}
 })();
+
+/* Finishes page family filter */
+(function(){var bar=document.querySelector('.finish-filters');if(!bar)return;
+ bar.addEventListener('click',function(e){var b=e.target.closest('.ffilter');if(!b)return;
+  bar.querySelectorAll('.ffilter').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+  var f=b.getAttribute('data-filter');
+  document.querySelectorAll('#finishGrid .card').forEach(function(c){
+   c.style.display=(f==='all'||c.getAttribute('data-family')===f)?'':'none';});});})();
