@@ -187,15 +187,15 @@
   svg.innerHTML='<path class="rib rib3" d="M300 560 V250 a150 150 0 0 1 300 0 V560"/><path class="rib rib1" d="M300 560 V230 a170 170 0 0 1 340 0 V560" transform="translate(-170,0)"/><path class="rib rib2" d="M300 560 V210 a190 190 0 0 1 380 0 V560" transform="translate(-190,0)"/>';
   hero.appendChild(svg);
  });
- var ring=document.getElementById('sobhaRing');
- if(ring){var cards=[].slice.call(document.querySelectorAll('.card'));var picks=cards.filter(function(_,i){return i%2===0}).slice(0,8);
-  picks.forEach(function(card,i){var img=card.querySelector('img'),h=card.querySelector('h3');
-   var a=document.createElement('a');a.href=card.getAttribute('href');
-   var ang=i*(360/picks.length);var rad=Math.min(innerWidth*.34,430);
-   a.style.transform='rotateY('+ang+'deg) translateZ('+rad+'px)';
-   a.innerHTML='<img alt=""><span></span>';a.querySelector('img').src=img?img.src:'';a.querySelector('span').textContent=h?h.textContent:'';
-   ring.appendChild(a);});
- }
+ var arch=document.getElementById('archGallery');
+ if(arch){['calce-nuvola.html','velora.html','stencilia.html','sasso.html'].forEach(function(href){
+  var card=document.querySelector('.card[href="'+href+'"]');if(!card)return;
+  var img=card.querySelector('img'),h=card.querySelector('h3'),sub=card.querySelector('p b');
+  var a=document.createElement('a');a.className='arch-panel';a.href=href;
+  a.innerHTML='<figure><img alt=""></figure><span></span><small></small>';
+  a.querySelector('img').src=img?img.src:'';a.querySelector('img').alt=h?h.textContent+' finish':'';
+  a.querySelector('span').textContent=h?h.textContent:'';a.querySelector('small').textContent=sub?sub.textContent:'';
+  arch.appendChild(a);});}
  document.querySelectorAll('.hpanel').forEach(function(p){var c=document.querySelector('.card[href="'+p.getAttribute('data-h')+'"] img');if(c)p.style.backgroundImage='url('+c.src+')'});
  if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){
    document.querySelectorAll('.hero > img,.slider .slide.on img').forEach(function(img){var r=img.parentElement.getBoundingClientRect();var p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height)));img.style.transform='scale('+(1.06+p*.12)+') translateY('+(p*26)+'px)'});

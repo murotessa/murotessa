@@ -229,10 +229,27 @@ body.sobha .card,body.sobha .family,body.sobha .fact,body.sobha .relcard{border-
 .hpanel a{color:#c49660;text-decoration:none;font-family:Arial,sans-serif;letter-spacing:.14em;font-size:12px}
 .zoom-scroll{transition:transform .2s linear;will-change:transform}
 .chapter-rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;font-family:Arial,sans-serif;font-size:10px;letter-spacing:.34em;color:#c49660;writing-mode:vertical-rl;opacity:.85;pointer-events:none}
-@media(max-width:820px){.chapter-rail{display:none}.arch-ribbon{width:110vw;right:-45%;opacity:.55}body.sobha .hero{margin:8px;min-height:84vh}body.sobha section{margin:8px}.ring-stage{height:480px}.chapter-btn{padding:8px 12px}}
-@media(prefers-reduced-motion:reduce){.ring,.rib1,.rib2,.rib3{animation:none}.toc{transition:none}}
+@media(max-width:820px){.chapter-rail{display:none}.arch-ribbon{width:110vw;right:-45%;opacity:.55}body.sobha .hero{margin:8px;min-height:84vh}body.sobha section{margin:8px}.chapter-btn{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){.rib1,.rib2,.rib3{animation:none}.toc{transition:none}}
 
 .finish-filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 6px}
 .ffilter{background:transparent;border:1px solid rgba(150,98,47,.65);color:#211d19;border-radius:999px;padding:10px 20px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.18em;cursor:pointer;transition:all .35s ease}
 .ffilter:hover{border-color:#96622f;transform:translateY(-2px)}
 .ffilter.on{background:#211d19;color:#f6f2ec;border-color:#211d19}
+
+/* Arched signature gallery (replaces round ring) */
+.arch-gallery{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,2.4vw,30px);max-width:1080px;margin:44px auto 8px;padding:0 6px}
+.arch-panel{flex:1 1 0;max-width:240px;text-decoration:none;color:#f6f2ec;animation:archfloat 9s ease-in-out infinite}
+.arch-panel:nth-child(2){animation-delay:-2.2s}.arch-panel:nth-child(3){animation-delay:-4.4s}.arch-panel:nth-child(4){animation-delay:-6.6s}
+@keyframes archfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.arch-panel figure{margin:0;overflow:hidden;border-radius:999px 999px 10px 10px;border:1px solid rgba(196,150,96,.7);outline:1px solid rgba(196,150,96,.35);outline-offset:6px;box-shadow:0 34px 60px rgba(0,0,0,.55);background:#211d19}
+.arch-panel img{width:100%;height:clamp(240px,30vw,380px);object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.arch-panel:nth-child(2) img,.arch-panel:nth-child(3) img{height:clamp(290px,36vw,450px)}
+.arch-panel:hover img{transform:scale(1.06)}
+.arch-panel span{display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.26em;padding:18px 2px 4px;color:#e8dcc6}
+.arch-panel small{display:block;font-family:Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#a99a80;padding-bottom:6px}
+.arch-note{font-family:Arial,sans-serif;font-size:11px;letter-spacing:.42em;color:#c49660;margin:26px 0 4px}
+.sig-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.viewall{text-align:center;margin:38px 0 6px}
+@media(max-width:700px){.arch-gallery{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 10px 14px;scrollbar-width:none}.arch-gallery::-webkit-scrollbar{display:none}.arch-panel{flex:0 0 62vw;max-width:250px;scroll-snap-align:center}.arch-panel img{height:300px}.arch-panel:nth-child(2) img,.arch-panel:nth-child(3) img{height:340px}}
+@media(prefers-reduced-motion:reduce){.arch-panel{animation:none}}
